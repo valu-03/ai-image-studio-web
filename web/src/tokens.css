@@ -1,0 +1,49 @@
+/* Gel Swatchbook tokens. Every colour, font, size and duration on the page comes from here. */
+:root {
+  /* Ground and ink */
+  --ground: #f4f6f8;
+  --surface: #ffffff;
+  --sunk: #eceff3;
+  --ink: #15171c;
+  --ink-2: #444a55;
+  --ink-3: #5d6470;
+  --rule: #d5dae1;
+  --rule-soft: #e4e8ed;
+  --on-ink: #ffffff;
+  --on-ink-2: #c4c9d2;
+  --danger: #b4232f;
+  --danger-wash: #fdecee;
+
+  /* The eight gels: one per realism layer, and nothing else */
+  --gel-core: #e5267b;
+  --gel-camera: #ff6a13;
+  --gel-lighting: #ffb000;
+  --gel-lens: #6fbf2a;
+  --gel-texture: #00a6a6;
+  --gel-colour: #2a63f5;
+  --gel-composition: #7a4dff;
+  --gel-grain: #b83dd6;
+
+  /* Type */
+  --font: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
+
+  /* Space (4px steps) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px;
+  --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px; --s20: 80px;
+
+  /* Shape and motion */
+  --r-input: 10px;
+  --r-card: 16px;
+  --r-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(21 23 28 / 0.04), 0 8px 24px -12px rgb(21 23 28 / 0.12);
+  --quick: 160ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1280px;
+}

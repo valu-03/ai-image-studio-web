@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T21:53:31+00:00",
+  "title": "Design System: AI Image Studio Web",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f4f6f8",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232425",
+          "#3f4041",
+          "#5c5e5f",
+          "#7f8082",
+          "#a3a5a6",
+          "#cacacb",
+          "#eeeeef"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Card",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Grey",
+        "canonical": "#eceff3",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232425",
+          "#3e4042",
+          "#5c5e61",
+          "#7e8084",
+          "#a3a5a7",
+          "#c9cacc",
+          "#eeeeef"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Darkroom Ink",
+        "canonical": "#15171c",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232426",
+          "#3e4044",
+          "#5b5d63",
+          "#7e8086",
+          "#a2a4a9",
+          "#c9cace",
+          "#edeef0"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#444a55",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222429",
+          "#3c4047",
+          "#585e68",
+          "#7a808b",
+          "#a0a5ae",
+          "#c7cbd1",
+          "#eceef2"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#5d6470",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#212429",
+          "#3c4047",
+          "#585e68",
+          "#7a818c",
+          "#a0a5ae",
+          "#c7cbd1",
+          "#eceef2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d5dae1",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222427",
+          "#3d4044",
+          "#5a5e63",
+          "#7c8186",
+          "#a2a5a9",
+          "#c8cbce",
+          "#edeef0"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "#e4e8ed",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232426",
+          "#3e4043",
+          "#5b5e62",
+          "#7d8085",
+          "#a2a5a8",
+          "#c9cbcd",
+          "#edeef0"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On-Ink White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "on-ink-2": {
+        "role": "neutral",
+        "displayName": "On-Ink Grey",
+        "canonical": "#c4c9d2",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3d4045",
+          "#5a5e65",
+          "#7c8088",
+          "#a1a5ab",
+          "#c8cbcf",
+          "#edeef1"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Danger",
+        "canonical": "#b4232f",
+        "tonalRamp": [
+          "#1b0203",
+          "#450c0f",
+          "#721b1f",
+          "#a42b31",
+          "#d04f50",
+          "#e88480",
+          "#fdb5b1",
+          "#fee9e7"
+        ]
+      },
+      "danger-wash": {
+        "role": "error",
+        "displayName": "Danger Wash",
+        "canonical": "#fdecee",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#282223",
+          "#463d3e",
+          "#665a5c",
+          "#8a7c7e",
+          "#aca1a3",
+          "#d0c8c9",
+          "#f2edee"
+        ]
+      },
+      "gel-core": {
+        "role": "tertiary",
+        "displayName": "Magenta Gel (photo words)",
+        "canonical": "#e5267b",
+        "tonalRamp": [
+          "#1e000a",
+          "#490021",
+          "#750b3b",
+          "#a71558",
+          "#da3479",
+          "#f2769f",
+          "#fdb2c7",
+          "#fee8ed"
+        ]
+      },
+      "gel-camera": {
+        "role": "tertiary",
+        "displayName": "Orange Gel (camera)",
+        "canonical": "#ff6a13",
+        "tonalRamp": [
+          "#1c0200",
+          "#421300",
+          "#6b2804",
+          "#993d09",
+          "#ce5615",
+          "#eb8659",
+          "#fcb99d",
+          "#fee9e1"
+        ]
+      },
+      "gel-lighting": {
+        "role": "tertiary",
+        "displayName": "Amber Gel (light)",
+        "canonical": "#ffb000",
+        "tonalRamp": [
+          "#160700",
+          "#341f00",
+          "#563903",
+          "#7d5507",
+          "#a97513",
+          "#ce9a47",
+          "#e9c48f",
+          "#feecd2"
+        ]
+      },
+      "gel-lens": {
+        "role": "tertiary",
+        "displayName": "Leaf Green Gel (lens)",
+        "canonical": "#6fbf2a",
+        "tonalRamp": [
+          "#030f00",
+          "#122b00",
+          "#274b07",
+          "#3b6d0e",
+          "#54941c",
+          "#81b75d",
+          "#b2d89c",
+          "#e0f7d4"
+        ]
+      },
+      "gel-texture": {
+        "role": "tertiary",
+        "displayName": "Teal Gel (texture)",
+        "canonical": "#00a6a6",
+        "tonalRamp": [
+          "#000f0f",
+          "#002b2b",
+          "#004a4a",
+          "#156b6b",
+          "#039393",
+          "#66b4b3",
+          "#a3d6d5",
+          "#d8f5f5"
+        ]
+      },
+      "gel-colour": {
+        "role": "tertiary",
+        "displayName": "Blue Gel (colour)",
+        "canonical": "#2a63f5",
+        "tonalRamp": [
+          "#010825",
+          "#071d57",
+          "#12358f",
+          "#1e4fcc",
+          "#3c75fa",
+          "#79a2f8",
+          "#b1cbfe",
+          "#e7efff"
+        ]
+      },
+      "gel-composition": {
+        "role": "tertiary",
+        "displayName": "Violet Gel (framing)",
+        "canonical": "#7a4dff",
+        "tonalRamp": [
+          "#0b0425",
+          "#251258",
+          "#412390",
+          "#5f36cd",
+          "#7f5dfb",
+          "#a094f9",
+          "#c7c3ff",
+          "#edecff"
+        ]
+      },
+      "gel-grain": {
+        "role": "tertiary",
+        "displayName": "Purple Gel (grain)",
+        "canonical": "#b83dd6",
+        "tonalRamp": [
+          "#16011c",
+          "#390845",
+          "#611473",
+          "#8b21a4",
+          "#b448cf",
+          "#cf80e4",
+          "#eab3f9",
+          "#f9e7fe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings below the builder."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Group titles, layer names, the Copy prompt label."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "The generated prompt text in the card."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and field input text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, chips, nav links, meta."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints, legend, look phrases."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "The realism score in tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 1px 2px rgb(21 23 28 / 0.04), 0 8px 24px -12px rgb(21 23 28 / 0.12)",
+        "purpose": "The prompt card only."
+      },
+      {
+        "name": "focus-wash",
+        "value": "0 0 0 3px color-mix(in oklab, #2a63f5 30%, transparent)",
+        "purpose": "Focused text fields, with an ink border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "quick",
+        "value": "160ms",
+        "purpose": "Every state transition: colour, border, opacity."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for state transitions."
+      },
+      {
+        "name": "stale-dim",
+        "value": "opacity: 0.45",
+        "purpose": "The previous prompt dims while a new one computes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "40rem"
+      },
+      {
+        "name": "stack",
+        "value": "64rem"
+      },
+      {
+        "name": "container",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Copy Prompt Button",
+      "kind": "button",
+      "refersTo": "button-key",
+      "description": "The one primary action: an ink pill with a copy icon.",
+      "html": "<button class=\"ds-btn-key\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy prompt</button>",
+      "css": ".ds-btn-key { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); display:inline-flex; align-items:center; gap:8px; border-radius:999px; border:1.5px solid #15171c; background:#15171c; color:#ffffff; padding:16px 32px; font-size:1.1875rem; font-weight:700; cursor:pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-key:hover { background:#444a55; } .ds-btn-key:focus-visible { outline:2px solid #2a63f5; outline-offset:2px; } .ds-btn-key:disabled { opacity:0.4; cursor:not-allowed; }"
+    },
+    {
+      "name": "Standard Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary pill with an ink outline, e.g. Try an example.",
+      "html": "<button class=\"ds-btn\">Try an example</button>",
+      "css": ".ds-btn { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); border-radius:999px; border:1.5px solid #15171c; background:#ffffff; color:#15171c; padding:12px 24px; font-size:1rem; font-weight:700; cursor:pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { background:#eceff3; } .ds-btn:focus-visible { outline:2px solid #2a63f5; outline-offset:2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Low-emphasis pill with a rule-grey border, e.g. Clear the form.",
+      "html": "<button class=\"ds-btn-quiet\">Clear the form</button>",
+      "css": ".ds-btn-quiet { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); border-radius:999px; border:1.5px solid #d5dae1; background:#ffffff; color:#15171c; padding:12px 24px; font-size:1rem; font-weight:500; cursor:pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-quiet:hover { background:#eceff3; } .ds-btn-quiet:focus-visible { outline:2px solid #2a63f5; outline-offset:2px; }"
+    },
+    {
+      "name": "Look Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill choices; a picked chip fills with its layer gel, a picked Auto shows an ink outline.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-auto\" aria-pressed=\"true\">Auto</button><button class=\"ds-chip\" aria-pressed=\"true\" style=\"--gel:#ffb000\">Golden hour</button><button class=\"ds-chip\" aria-pressed=\"false\" style=\"--gel:#ffb000\">Overcast</button><button class=\"ds-chip\" aria-pressed=\"false\" style=\"--gel:#ffb000\">Window light</button></div>",
+      "css": ".ds-chips { display:flex; flex-wrap:wrap; gap:8px; } .ds-chip { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); border:1.5px solid #d5dae1; background:#ffffff; color:#15171c; border-radius:999px; padding:8px 16px; font-size:0.875rem; line-height:1.3; cursor:pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-chip:hover { border-color:#5d6470; } .ds-chip:focus-visible { outline:2px solid #2a63f5; outline-offset:2px; } .ds-chip[aria-pressed=\"true\"] { background:var(--gel); border-color:var(--gel); font-weight:700; } .ds-chip-auto[aria-pressed=\"true\"] { background:#ffffff; border-color:#15171c; font-weight:700; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, 10px radius; focus turns the border ink with a blue-gel wash ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Who or what is in the picture</span><input class=\"ds-input\" type=\"text\" placeholder=\"a ginger cat\"></label>",
+      "css": ".ds-field { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); display:block; color:#15171c; } .ds-field-label { display:block; font-weight:500; font-size:0.875rem; margin-bottom:8px; } .ds-input { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); width:100%; box-sizing:border-box; background:#ffffff; color:#15171c; border:1.5px solid #d5dae1; border-radius:10px; padding:12px 16px; font-size:1rem; transition:border-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-input::placeholder { color:#5d6470; opacity:1; } .ds-input:hover { border-color:#5d6470; } .ds-input:focus-visible { outline:none; border-color:#15171c; box-shadow:0 0 0 3px color-mix(in oklab, #2a63f5 30%, transparent); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Ink bar with brand and plain links, the eight-gel strip beneath.",
+      "html": "<header class=\"ds-topbar\"><div class=\"ds-topbar-inner\"><a class=\"ds-brand\" href=\"#\">AI Image Studio</a><a href=\"#\">How it works</a><a href=\"#\">GitHub</a></div><div class=\"ds-gels\"><i style=\"background:#e5267b\"></i><i style=\"background:#ff6a13\"></i><i style=\"background:#ffb000\"></i><i style=\"background:#6fbf2a\"></i><i style=\"background:#00a6a6\"></i><i style=\"background:#2a63f5\"></i><i style=\"background:#7a4dff\"></i><i style=\"background:#b83dd6\"></i></div></header>",
+      "css": ".ds-topbar { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); background:#15171c; color:#ffffff; } .ds-topbar-inner { display:flex; align-items:center; gap:24px; height:60px; padding:0 24px; } .ds-topbar a { color:#c4c9d2; text-decoration:none; font-size:0.875rem; transition:color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-topbar a:hover { color:#ffffff; } .ds-topbar a:focus-visible { outline:2px solid #ffb000; outline-offset:2px; } .ds-topbar a.ds-brand { color:#ffffff; font-weight:800; font-size:1.1875rem; letter-spacing:-0.02em; margin-right:auto; } .ds-gels { display:flex; height:6px; } .ds-gels i { flex:1; }"
+    },
+    {
+      "name": "Prompt Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The one lifted surface: the prompt with provenance marking (bold = yours, gel underline = picked look).",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\"><h2>Your prompt</h2><span>42 words</span></div><p class=\"ds-prompt\"><b>A ginger cat</b> sitting in a wet alley at night, <span class=\"ds-look\" style=\"--gel:#ffb000\">lit by a single sodium streetlamp</span>, shot on a 35mm lens, fine film grain.</p></div>",
+      "css": ".ds-card { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); background:#ffffff; color:#15171c; border:1.5px solid #e4e8ed; border-radius:16px; padding:32px; box-shadow:0 1px 2px rgb(21 23 28 / 0.04), 0 8px 24px -12px rgb(21 23 28 / 0.12); } .ds-card-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; font-size:0.875rem; color:#5d6470; } .ds-card-head h2 { margin:0; font-size:0.875rem; font-weight:500; color:#444a55; } .ds-prompt { margin:16px 0 0; font-size:1.1875rem; line-height:1.6; } .ds-prompt b { font-weight:700; } .ds-look { box-shadow: inset 0 -0.42em color-mix(in oklab, var(--gel) 38%, transparent); }"
+    },
+    {
+      "name": "Realism Check",
+      "kind": "custom",
+      "refersTo": "realism-check",
+      "description": "Signature: large tabular score beside eight overlapping gel strips; covered strips multiply, missing ones are dashed outlines.",
+      "html": "<section class=\"ds-check\"><p class=\"ds-score\">6<small>/8</small></p><div class=\"ds-spectrum\"><span class=\"ds-strip on\" style=\"--gel:#e5267b;left:calc(0 * (100% / 9))\"></span><span class=\"ds-strip on\" style=\"--gel:#ff6a13;left:calc(1 * (100% / 9))\"></span><span class=\"ds-strip on\" style=\"--gel:#ffb000;left:calc(2 * (100% / 9))\"></span><span class=\"ds-strip on\" style=\"--gel:#6fbf2a;left:calc(3 * (100% / 9))\"></span><span class=\"ds-strip\" style=\"--gel:#00a6a6;left:calc(4 * (100% / 9))\"></span><span class=\"ds-strip on\" style=\"--gel:#2a63f5;left:calc(5 * (100% / 9))\"></span><span class=\"ds-strip on\" style=\"--gel:#7a4dff;left:calc(6 * (100% / 9))\"></span><span class=\"ds-strip\" style=\"--gel:#b83dd6;left:calc(7 * (100% / 9))\"></span></div></section>",
+      "css": ".ds-check { font-family: var(--font, \"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif); display:grid; grid-template-columns:auto minmax(0,1fr); gap:24px; align-items:center; color:#15171c; background:#ffffff; padding:24px; isolation:isolate; } .ds-score { margin:0; font-size:3.5rem; font-weight:800; letter-spacing:-0.04em; line-height:1; font-variant-numeric:tabular-nums; } .ds-score small { font-size:1.5rem; color:#5d6470; font-weight:700; letter-spacing:-0.02em; } .ds-spectrum { position:relative; height:76px; } .ds-strip { position:absolute; top:0; bottom:0; width:calc(200% / 9); border-radius:8px; border:1.5px dashed #d5dae1; box-sizing:border-box; background:transparent; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-strip.on { border:0; background:color-mix(in oklab, var(--gel) 55%, transparent); mix-blend-mode:multiply; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Gel Swatchbook",
+    "overview": "The page is a lighting technician's swatchbook laid on a light box: a cool white ground, ink type, white cards, and eight flat, saturated gel colours that each stand for one realism layer of a photograph. Colour is never decoration here. When a gel appears, it says which layer a word, a chip, or a strip belongs to, so the visitor can see where every part of their prompt came from.\n\nThe density is calm and task-first. One builder column on the left (scene fields, look chips, finish options), one sticky white prompt card on the right with the prompt set large and a single ink Copy pill. Below it, a plain-language \"Why a short prompt looks fake\" section and the visitor's saved prompts. An ink bar runs across the top with the full eight-gel strip under it, the only place all eight appear together outside the realism check.\n\nThe world deliberately rejects the dark AI-tool panel with a violet glow button. It is light, flat, and literal: hierarchy comes from weight (Schibsted Grotesk at 800 against 400 to 700), ink against white, and hairline rules, not from glow, gradients, or shadow stacks. Motion is state only.",
+    "keyCharacteristics": [
+      "Cool white ground, ink text, white cards with one soft ambient shadow.",
+      "Eight gels, one per realism layer, used only for that layer.",
+      "Schibsted Grotesk only; heavy 800 headings, tight negative tracking.",
+      "Pills for actions and choices, 10px inputs, 16px cards.",
+      "The realism check is the signature: eight overlapping translucent gel strips multiplied into a stacked spectrum, with a large tabular score.",
+      "Motion is colour and opacity only, 160ms, and respects reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Layer, One Gel Rule",
+        "body": "A gel colour means its realism layer and nothing else. Never use a gel for a generic accent, a button, a badge or a heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Auto Is Not A Look Rule",
+        "body": "An \"Auto\" choice is never gel-filled. Selected Auto shows as a white chip with a heavy ink outline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Action Rule",
+        "body": "The one primary action, Copy prompt, is the ink pill. No other element is filled ink inside the builder.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Not Case Rule",
+        "body": "Hierarchy comes from weight and size. No all-caps labels, no eyebrows or kickers above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Every number that changes (score, word count, step numbers) uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "Only the prompt card is lifted. Everything else sits flat on the ground or on a white band.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take every colour, font, size and duration from `web/src/tokens.css`; spacing stays on the 4px scale.",
+      "**Do** keep each gel tied to its one realism layer, in hue order (core, camera, lighting, lens, texture, colour, composition, grain) wherever the layers are listed.",
+      "**Do** make Copy prompt the ink pill and the only ink-filled control in the builder.",
+      "**Do** show a covered layer as a translucent multiplied gel and a missing one as a dashed empty outline.",
+      "**Do** limit motion to colour and opacity transitions at 160ms with the `cubic-bezier(0.16, 1, 0.3, 1)` ease, and honour `prefers-reduced-motion`.",
+      "**Do** set changing numbers in tabular figures."
+    ],
+    "donts": [
+      "**Don't** build a dark AI-tool panel or a violet glow call-to-action; this world is light and flat.",
+      "**Don't** gel-fill an Auto choice or use a gel as a generic accent.",
+      "**Don't** use all-caps labels, eyebrows or kickers above headings.",
+      "**Don't** add a second font family or use a literal colour or `font-family` in `styles.css`.",
+      "**Don't** lift anything but the prompt card with a shadow.",
+      "**Don't** animate position, scale or layout; state changes are colour and opacity only."
+    ]
+  }
+}

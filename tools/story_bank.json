@@ -1,0 +1,1065 @@
+{
+  "source": "Story structure for short-form animal video. NOT transcribed from the course: its Cats Niche, Storytelling and CapCut lessons are video files. The Kling movement keys and the realism vocabulary this builds on ARE from the course (motion_bank.json, prompt_bank.json).",
+  "version": 4,
+  "note": "A scene is one clip. Kling 3.0 generates any whole second from 3 to 15, so clip_seconds is what the scene keeps, rounded up to a whole second. The hook is a real 3-second clip rather than a 5-second one trimmed to 3. edit_seconds still exists because a trim is sometimes wanted, but generated and kept are now nearly the same number instead of differing by 2x. The scene COUNT comes from the runtime, not from the arc: the arc gives the shape and its repeatable beat expands to fill the time, because a beat that will not fit in one clip has to become two scenes.",
+  "clip_seconds": {
+    "min": 3,
+    "max": 15,
+    "default": 5,
+    "why": "Kling 3.0's documented duration range is '3' to '15' whole seconds. Anything outside it is a request the API will reject."
+  },
+  "video_models": {
+    "kling-3.0/video": {
+      "label": "Kling 3.0",
+      "duration": {
+        "min": 3,
+        "max": 15,
+        "type": "string"
+      },
+      "aspect_ratio": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "mode": [
+        "std",
+        "pro",
+        "4K"
+      ],
+      "sound": [
+        false,
+        true
+      ],
+      "multi_shots": [
+        false,
+        true
+      ],
+      "defaults": {
+        "mode": "std",
+        "sound": false,
+        "multi_shots": false,
+        "aspect_ratio": "9:16"
+      },
+      "note": "std and sound are the two price multipliers. Defaults are the cheapest combination that still looks right; sound overlaps what the Sound section already does in ElevenLabs."
+    }
+  },
+  "hook_seconds": 3.0,
+  "default_seconds": 30,
+  "default_arc": "classic",
+  "default_format": "story",
+  "default_style": "photoreal",
+  "aspect": "9:16",
+  "styles": {
+    "photoreal": {
+      "label": "Photoreal",
+      "note": "A real-looking cat doing an absurdly human thing. The comedy comes from the gap between how real it looks and what it is doing.",
+      "gate": "realism_lint",
+      "subject_kind": "animal",
+      "pet_realism": "natural",
+      "pet_realism_note": "A key into tools/pet_realism_bank.json, resolved by build_story.apply_style() - not a copy of its phrases, the same rule tools/macro_insert_bank.json follows when it keys `lighting_setup` into lighting_bank.json, so the two cannot drift apart. It replaces four phrases that used to sit in `extra` here - 'visible individual fur strands', 'whisker detail', 'wet nose texture', 'natural animal anatomy' - which read like fur vocabulary but scored NOTHING: deleting all four left the scene's 8/8 completely unchanged, because realism_lint was scoring the prompt's own 'realistic skin textures' instead. `subject_kind` is what routes both that gate and build_prompt's identity lock to their animal versions.",
+      "overrides": {
+        "core": [
+          "ultra-realistic",
+          "photorealistic",
+          "true-to-life textures"
+        ]
+      },
+      "core_note": "All three are already tools/prompt_bank.json core terms - nothing new is invented here. They are PINNED rather than picked because the bank's core layer can otherwise draw 'realistic skin textures', which is how every photoreal cat scene this app has built opened by asking for skin on a cat. prompt_bank.json cannot simply drop that term: it is correct for the human pipeline, the file is hash-pinned by tests/test_story.py, and bumping its `version` would invalidate every rated history entry. An override is build_prompt's own top-precedence slot and costs neither.",
+      "extra": []
+    },
+    "stylised": {
+      "label": "Stylised / 3D animated",
+      "note": "A 3D animated short-film look. Judged by story_lint's own style check, NOT by realism_lint - every word here is on that linter's banned list, and correctly so.",
+      "gate": "style",
+      "overrides": {
+        "core": [
+          "3D animated short film still",
+          "expressive character animation",
+          "feature-animation quality"
+        ],
+        "camera": [
+          "cinematic animation lighting"
+        ],
+        "lens": [
+          "shallow depth of field",
+          "soft focus falloff"
+        ],
+        "texture": [
+          "groomed fur simulation",
+          "subsurface scattering on fur",
+          "soft ambient occlusion"
+        ],
+        "colour": [
+          "warm saturated palette",
+          "high key colour grading"
+        ],
+        "grain": [
+          "clean render",
+          "soft bloom used lightly"
+        ]
+      },
+      "extra": [
+        "oversized expressive eyes",
+        "exaggerated squash and stretch",
+        "appealing character design"
+      ],
+      "expects": {
+        "animation": [
+          "animated",
+          "animation",
+          "3d",
+          "cg",
+          "render",
+          "stylised",
+          "stylized",
+          "cartoon"
+        ],
+        "character": [
+          "character",
+          "expressive",
+          "appealing",
+          "squash",
+          "eyes"
+        ],
+        "lighting": [
+          "lighting",
+          "bounce",
+          "key light",
+          "ambient",
+          "bloom",
+          "occlusion"
+        ],
+        "surface": [
+          "fur",
+          "groom",
+          "subsurface",
+          "texture",
+          "shading"
+        ],
+        "colour": [
+          "colour",
+          "color",
+          "palette",
+          "grading",
+          "saturated"
+        ],
+        "depth": [
+          "depth of field",
+          "focus",
+          "bokeh",
+          "falloff"
+        ]
+      },
+      "negatives": [
+        "no photorealism",
+        "no live-action footage",
+        "no uncanny realism",
+        "no text, logo or watermark"
+      ]
+    }
+  },
+  "beats": {
+    "hook": {
+      "label": "Hook",
+      "role": "The absurd image, immediately. No setup, no establishing shot.",
+      "must_do": "Open ON the strange thing. If the first frame could be any cat video, it is wrong.",
+      "shot": "portrait",
+      "movements": [
+        "push-in-face",
+        "handheld"
+      ],
+      "repeatable": false,
+      "max_edit_seconds": 3.0
+    },
+    "setup": {
+      "label": "Setup",
+      "role": "Establish the cat's normal, so there is something to break.",
+      "must_do": "Show where it lives and what it thinks it is doing.",
+      "shot": "environmental",
+      "movements": [
+        "pull-out-reveal",
+        "high-angle"
+      ],
+      "repeatable": false
+    },
+    "escalation": {
+      "label": "Escalation",
+      "role": "It gets worse, or bigger, or more committed.",
+      "must_do": "Each escalation must raise the stakes on the one before it. Repeating the same level reads as padding and is where people scroll.",
+      "shot": "environmental",
+      "shots": [
+        "environmental",
+        "portrait"
+      ],
+      "movements": [
+        "track-alongside",
+        "low-angle",
+        "orbit-360",
+        "over-head-track"
+      ],
+      "repeatable": true
+    },
+    "twist": {
+      "label": "Twist",
+      "role": "The turn - what the viewer did not see coming.",
+      "must_do": "Change what the scene means, not just what is in it.",
+      "shot": "portrait",
+      "movements": [
+        "dolly-in",
+        "push-in-face"
+      ],
+      "repeatable": false
+    },
+    "payoff": {
+      "label": "Payoff",
+      "role": "The punchline, or the resolution. The reason to have watched.",
+      "must_do": "Land it and stop. A payoff that keeps going is the second most common reason watch time collapses at the end.",
+      "shot": "environmental",
+      "movements": [
+        "dolly-out",
+        "timelapse-pullout"
+      ],
+      "repeatable": false
+    }
+  },
+  "arcs": {
+    "short": {
+      "label": "Short (3 scenes)",
+      "beats": [
+        "hook",
+        "escalation",
+        "payoff"
+      ],
+      "note": "The whole shape in three cuts. Hardest to get wrong."
+    },
+    "classic": {
+      "label": "Classic (5 scenes)",
+      "beats": [
+        "hook",
+        "setup",
+        "escalation",
+        "twist",
+        "payoff"
+      ],
+      "note": "Setup, escalation, turn, land it. The default."
+    },
+    "escalating": {
+      "label": "Escalating (7 scenes)",
+      "beats": [
+        "hook",
+        "setup",
+        "escalation",
+        "escalation",
+        "escalation",
+        "twist",
+        "payoff"
+      ],
+      "note": "Three rising escalations. Each must top the last or it is padding."
+    },
+    "epic": {
+      "label": "Epic (9 scenes)",
+      "beats": [
+        "hook",
+        "setup",
+        "escalation",
+        "escalation",
+        "escalation",
+        "escalation",
+        "twist",
+        "payoff",
+        "payoff"
+      ],
+      "note": "Nine clips is real money and nine chances for the cat to drift. Only worth it when the escalation genuinely has four steps."
+    }
+  },
+  "requirement_labels": {
+    "subject": "the cat in frame",
+    "shoulder": "the cat seen from behind",
+    "face": "the cat's face clearly visible",
+    "second_subject": "a second animal or person in frame"
+  },
+  "capcut": {
+    "note": "Reference only - the app does not act on any of this, in the way the film glossary defines terms without using them. The course does have a 'Mastering CapCut' lesson, but it is a video file, so none of this is transcribed from it. It is general edit-bay craft.",
+    "steps": [
+      {
+        "step": "1. Start 9:16 at 30fps",
+        "text": "New project, aspect 9:16, 1080x1920. Do not shoot for 4K60 - TikTok downscales it and it looks worse, not better."
+      },
+      {
+        "step": "2. Drop the clips in story order",
+        "text": "Import all of them at once and lay them end to end before trimming anything. You are checking the story reads, not the edit."
+      },
+      {
+        "step": "3. Trim to the sheet, hook first",
+        "text": "Every clip is 5 or 10 seconds and almost none of it survives. Use the in/out points on the CapCut tab. The hook is the one that matters: 3 seconds, cut on the movement, not before it."
+      },
+      {
+        "step": "4. Cut on motion, not on silence",
+        "text": "Place each cut while something is still moving. A cut on a still frame reads as a mistake; a cut mid-movement is invisible."
+      },
+      {
+        "step": "5. Captions, one line at a time",
+        "text": "Add the caption text per scene. Keep it to one line, high enough to clear the platform's UI. Auto-captions are for the narration, not for these - type these yourself so they land on the cut."
+      },
+      {
+        "step": "6. Three audio tracks, in this order",
+        "text": "Ambience underneath everything at about -30dB, key effects on the action frames, accents on the cuts. Then music last, ducked under the narration - never the other way round."
+      },
+      {
+        "step": "7. Let the sound cross the cut",
+        "text": "Pull the next scene's audio a few frames earlier than its picture (a J-cut). It is the single cheapest thing that makes an edit feel professional, and it costs nothing."
+      },
+      {
+        "step": "8. Watch it once on mute",
+        "text": "Most people will. If the story does not read from the pictures and the captions alone, fix that before you touch anything else."
+      },
+      {
+        "step": "9. Export 1080p, 30fps, high bitrate",
+        "text": "Then check the first three seconds one more time on a phone, at arm's length, with the sound off."
+      }
+    ],
+    "cuts": {
+      "hook->setup": "hard cut",
+      "setup->escalation": "match cut",
+      "escalation->escalation": "hard cut",
+      "escalation->twist": "J cut",
+      "twist->payoff": "hard cut",
+      "payoff->payoff": "L cut",
+      "default": "hard cut"
+    }
+  },
+  "formats": {
+    "story": {
+      "label": "Story (narrative arc)",
+      "note": "One cat, an escalating arc, captions and narration. Every scene gets its own camera move.",
+      "default_arc": "classic",
+      "default_clip": 5,
+      "scene_fields": [
+        "caption",
+        "narration",
+        "action"
+      ],
+      "camera": "motion_bank",
+      "checks": [
+        "arc",
+        "clips",
+        "trims",
+        "runtime",
+        "hook",
+        "identity",
+        "moves_vary",
+        "shot_repeats",
+        "actions_vary",
+        "moves_fit",
+        "words",
+        "style",
+        "prompts"
+      ],
+      "default_seconds": 30,
+      "ui": {
+        "cast_label": "The cat",
+        "subject_placeholder": "a ginger tabby cat with one torn ear",
+        "rows": {
+          "Job": false,
+          "Look": true,
+          "Cast": false,
+          "Premise": false
+        },
+        "show_hook": true
+      }
+    },
+    "trade": {
+      "label": "Working cats (one-take gags)",
+      "note": "Two cats in costume doing a real job until it goes wrong. One locked-off camera per take, no captions, no narration - the gag is physical and it happens inside a single shot.",
+      "source": "Measured from four reference videos in Downloads/video: cut detection found NO cuts inside a take, every camera is locked off, the takes run about 10 seconds, and the two costumed ones put two cats in frame in hard hats and hi-vis. This format encodes what those videos do, not what the course says.",
+      "default_arc": "shift",
+      "default_clip": 10,
+      "scene_fields": [
+        "task",
+        "mishap"
+      ],
+      "camera": {
+        "lead": "locked-off camera holding on",
+        "detail": "the camera does not move at all for the whole take",
+        "why": "Every reference video holds a single fixed frame and lets the action happen inside it. A push-in or an orbit reads as a different genre."
+      },
+      "checks": [
+        "arc",
+        "clips",
+        "trims",
+        "runtime",
+        "identity",
+        "costume",
+        "pair",
+        "locked_off",
+        "tasks_vary",
+        "moves_fit",
+        "style",
+        "prompts"
+      ],
+      "beats": {
+        "setup": {
+          "label": "On site",
+          "role": "Establish the pair, the costume and the job, all in one frame.",
+          "must_do": "Both cats visible, both in uniform, the tools where you can see them. If it could be any cat video, it is wrong.",
+          "shot": "environmental",
+          "repeatable": false
+        },
+        "task": {
+          "label": "The job",
+          "role": "One task, done seriously, and then it goes wrong.",
+          "must_do": "A whole beat inside one take: they work, something fails, they react. Never split that across two clips - the reference videos never do.",
+          "shot": "environmental",
+          "repeatable": true
+        },
+        "payoff": {
+          "label": "Aftermath",
+          "role": "The two of them sitting in what they have done.",
+          "must_do": "Stop on the consequence. Both cats still in frame, the damage visible, nobody fixing anything.",
+          "shot": "environmental",
+          "repeatable": false
+        }
+      },
+      "arcs": {
+        "single": {
+          "label": "One take (1 job)",
+          "note": "A single 10-second gag, which is what most of these videos are.",
+          "beats": [
+            "task"
+          ]
+        },
+        "shift": {
+          "label": "A shift (2 jobs)",
+          "note": "Two tasks, two mishaps. The reference construction video exactly.",
+          "beats": [
+            "task",
+            "task"
+          ]
+        },
+        "day": {
+          "label": "A day's work (4+)",
+          "note": "Arrive, work, work, and sit in the wreckage.",
+          "beats": [
+            "setup",
+            "task",
+            "task",
+            "payoff"
+          ]
+        }
+      },
+      "default_seconds": 20,
+      "capcut": {
+        "note": "No hook trim and no captions here - the reference videos are unbroken takes with nothing burned on screen. Assembly is mostly picking the take and laying sound under it.",
+        "steps": [
+          {
+            "step": "1. Start 9:16 at 30fps",
+            "text": "New project, aspect 9:16, 1080x1920. Do not shoot for 4K60 - it downscales and looks worse, not better."
+          },
+          {
+            "step": "2. One take per gag, not a cut-up",
+            "text": "Each clip IS the scene - drop it in whole. If a take runs long, trim from the END after the mishap lands, never mid-action."
+          },
+          {
+            "step": "3. Cut on the reaction, not before it",
+            "text": "Let the mishap fully land and hold half a second on the aftermath before the next take starts. Cutting away early is where the joke gets lost."
+          },
+          {
+            "step": "4. Three audio tracks, in this order",
+            "text": "Ambience underneath everything at about -30dB, key effects on the task, one accent on the mishap and nowhere else."
+          },
+          {
+            "step": "5. Let the sound cross the cut",
+            "text": "Pull the next take's ambience a few frames earlier than its picture - a hard cut on both at once reads as two clips, not one place."
+          },
+          {
+            "step": "6. Watch it once on mute",
+            "text": "There is no caption to fall back on. If the costume and the job are not readable from the first frame alone, it needs a wider or a longer hold before the mishap."
+          },
+          {
+            "step": "7. Export 1080p, 30fps, high bitrate",
+            "text": "Check the very first frame on a phone at arm's length - that single frame is what decides whether someone stops scrolling."
+          }
+        ],
+        "cuts": {
+          "hook->setup": "hard cut",
+          "setup->escalation": "match cut",
+          "escalation->escalation": "hard cut",
+          "escalation->twist": "J cut",
+          "twist->payoff": "hard cut",
+          "payoff->payoff": "L cut",
+          "default": "hard cut"
+        }
+      },
+      "action_from": {
+        "fields": [
+          "task",
+          "mishap"
+        ],
+        "join": " until ",
+        "why": "A trade scene is written as a task and the thing that goes wrong, and both belong in ONE continuous action because that is what a single take shows. This used to be hardcoded in build_story.compose_story; declaring it made the sitcom format's own two-character join possible without a second branch."
+      },
+      "ui": {
+        "cast_label": "The cats",
+        "subject_placeholder": "two cats - a broad grey tabby and a lean ginger tom",
+        "rows": {
+          "Job": true,
+          "Look": false,
+          "Cast": false,
+          "Premise": false
+        },
+        "show_hook": false
+      }
+    },
+    "sitcom": {
+      "label": "Pet sitcom (the toddler and the enforcer)",
+      "note": "A repeatable series: the same cast, the same room, a five-stage retention curve in 10-15 seconds. Built to read on mute - captions carry the words, there is no narration. One locked-off take per stage, because a series that re-frames its own living room every episode reads as a different show.",
+      "source": "A user-supplied series brief (a 'strict cat mom vs dramatic toddler kitten' format for Reels/Shorts/TikTok), encoded here as a format so the linter decides rather than the wording. NOT AI Video Bootcamp course material, and not measured from reference video the way `trade` was.",
+      "default_arc": "curve",
+      "default_clip": 3,
+      "default_seconds": 15,
+      "default_cast": "kitten_and_mother",
+      "brief": "sitcom",
+      "scene_fields": [
+        "caption",
+        "lead_action",
+        "foil_action"
+      ],
+      "action_from": {
+        "fields": [
+          "lead_action",
+          "foil_action"
+        ],
+        "join": " while ",
+        "why": "Two characters need two separately authored actions, but build_prompt renders exactly one subject clause and one action. Joining them here is the same move `trade` already makes with task/mishap - generalised, so a format declares its recipe instead of build_story hardcoding one."
+      },
+      "camera": {
+        "lead": "locked-off camera holding on",
+        "detail": "the camera does not move at all for the whole take",
+        "why": "A series is recognisable because the room is. A push-in or an orbit re-stages the set every episode; holding still is what makes ten videos look like one show."
+      },
+      "checks": [
+        "arc",
+        "clips",
+        "trims",
+        "runtime",
+        "hook",
+        "identity",
+        "pair",
+        "cast",
+        "scale",
+        "captions",
+        "actions_vary",
+        "locked_off",
+        "safety",
+        "moves_fit",
+        "style",
+        "prompts"
+      ],
+      "beats": {
+        "hook": {
+          "label": "Caught in the act",
+          "role": "Open on the behaviour, already happening.",
+          "must_do": "No establishing shot and nobody walks into frame. The first frame is the gag - if it could be any cat video, it is wrong.",
+          "shot": "portrait",
+          "repeatable": false,
+          "max_edit_seconds": 3.0
+        },
+        "tantrum": {
+          "label": "The meltdown",
+          "role": "A boundary lands and the drama goes full-body.",
+          "must_do": "Bigger than the hook, and physical: on the back, all four paws going. The foil's stillness through it is half the joke.",
+          "shot": "environmental",
+          "shots": [
+            "environmental",
+            "portrait"
+          ],
+          "repeatable": true
+        },
+        "discipline": {
+          "label": "The intervention",
+          "role": "One economical correction from the foil.",
+          "must_do": "A single soft paw tap with the claws in, or a hand simply removing the object. Nothing lands hard and nothing hurts - `safety_lint` gates this beat.",
+          "shot": "environmental",
+          "repeatable": false
+        },
+        "reset": {
+          "label": "Instant angel",
+          "role": "Snaps upright, wide-eyed, as if none of it happened.",
+          "must_do": "The cut IS the joke: the same framing as the tantrum, the opposite posture. Hold it long enough to read.",
+          "shot": "portrait",
+          "repeatable": false
+        },
+        "lecture": {
+          "label": "The lecture",
+          "role": "The telling-off lands, and the video stops on it.",
+          "must_do": "The caption is the punchline. End on it - do not add a wind-down shot after the line has landed.",
+          "shot": "environmental",
+          "repeatable": false
+        }
+      },
+      "arcs": {
+        "curve": {
+          "label": "Full curve (5 stages)",
+          "note": "The whole retention shape. 15 seconds at 3 a stage - the only length that wastes no generated second.",
+          "beats": [
+            "hook",
+            "tantrum",
+            "discipline",
+            "reset",
+            "lecture"
+          ]
+        },
+        "tight": {
+          "label": "Tight (3 stages)",
+          "note": "For 9-10 seconds. Drops the intervention and the reset, which is most of the joke - use it when the premise is thin, not as the default.",
+          "beats": [
+            "hook",
+            "tantrum",
+            "lecture"
+          ]
+        },
+        "double": {
+          "label": "Double meltdown (6 stages)",
+          "note": "Two escalations before the foil moves. Needs 18 seconds, so it runs past the series' own 10-15 brief - deliberate, and off-format.",
+          "beats": [
+            "hook",
+            "tantrum",
+            "tantrum",
+            "discipline",
+            "reset",
+            "lecture"
+          ]
+        }
+      },
+      "capcut": {
+        "note": "No voiceover anywhere in this format - it is built to read on mute. Captions are burned on, the sound is effects and cat vocalisations only, and music (if you want any) is added here in the editor, never in the sound brief.",
+        "steps": [
+          {
+            "step": "1. Start 9:16 at 30fps",
+            "text": "New project, aspect 9:16, 1080x1920. Export 1080p30 - 4K60 downscales and looks worse."
+          },
+          {
+            "step": "2. Lay all five takes end to end first",
+            "text": "Hard cuts, no transitions, nothing trimmed yet. Watch it once through before touching anything."
+          },
+          {
+            "step": "3. Tighten the hook to under 3 seconds",
+            "text": "This is the only trim that matters. If the behaviour is not readable in the first second, re-generate the hook rather than trimming harder."
+          },
+          {
+            "step": "4. Cut the reset on the frame, not around it",
+            "text": "The instant-angel cut is the joke. Land it on the first frame of the new posture - a few frames of drift kills it."
+          },
+          {
+            "step": "5. Five audio layers, in this order",
+            "text": "Ambience at about -30dB under everything, the cat vocalisation on the character, the key effect on the action frame, one accent on the intervention, and the snap on the reset cut."
+          },
+          {
+            "step": "6. Burn the captions on",
+            "text": "One per stage, under eight words, same position and same font every episode. The caption on the last stage is the punchline - hold it to the final frame."
+          },
+          {
+            "step": "7. Music last, if at all",
+            "text": "Ducked under the effects, never over them. The sound bank cannot write music by design - that is an editor job."
+          },
+          {
+            "step": "8. Watch it once on mute",
+            "text": "If the five stages do not read without sound, the problem is the staging, not the audio."
+          }
+        ],
+        "cuts": {
+          "hook->tantrum": "hard cut",
+          "tantrum->tantrum": "hard cut",
+          "tantrum->discipline": "J cut",
+          "discipline->reset": "hard cut on the frame",
+          "reset->lecture": "L cut",
+          "default": "hard cut"
+        }
+      },
+      "ui": {
+        "cast_label": "The cats",
+        "subject_placeholder": "left blank - the cast fills this in",
+        "rows": {
+          "Job": false,
+          "Look": true,
+          "Cast": true,
+          "Premise": true
+        },
+        "show_hook": true
+      }
+    }
+  },
+  "trades": {
+    "construction": {
+      "label": "Construction site",
+      "wardrobe": "yellow hard hats, orange hi-vis vests over blue denim shirts, and leather tool belts",
+      "setting": "a half-built concrete floor, rebar and scaffolding, a grey city skyline behind, overcast daylight",
+      "tasks": [
+        "shovelling wet cement beside a green wheelbarrow",
+        "smoothing wet plaster onto a wall with a trowel",
+        "carrying a stack of bricks across the slab",
+        "measuring a beam with a tape and arguing about it"
+      ],
+      "mishaps": [
+        "one shoves the other and it lands flat on its back in the dirt",
+        "one walks through the fresh plaster and leaves a line of paw prints in it",
+        "the wheelbarrow tips and empties over both of them",
+        "the stack of bricks collapses in slow, total silence"
+      ],
+      "props": "a green wheelbarrow, a shovel, a plasterer's float, a bucket of grey cement",
+      "note": "The reference video. Hard hat and hi-vis is the single most recognisable image in this genre."
+    },
+    "woodcutting": {
+      "label": "Woodcutting yard",
+      "wardrobe": "a red hard hat, and a padded work jacket",
+      "setting": "a muddy yard behind a wooden cabin, a tall stack of split logs, bare trees and fog",
+      "tasks": [
+        "splitting a log on a chopping block",
+        "stacking split logs against the cabin wall",
+        "dragging a branch across the yard"
+      ],
+      "mishaps": [
+        "the axe misses the block entirely and the two of them brawl",
+        "the log stack slides down the moment the last one goes on",
+        "one drops its end of the branch and walks off"
+      ],
+      "props": "a long-handled axe, a wooden chopping block, a wheelbarrow of kindling",
+      "note": "The other reference video: one continuous take, the hat ends up in the dirt."
+    },
+    "kitchen": {
+      "label": "Restaurant kitchen",
+      "wardrobe": "white chef's jackets and small folded chef's hats",
+      "setting": "a steel commercial kitchen, gas rings lit, steam, hanging pans",
+      "tasks": [
+        "tossing vegetables in a steel pan over a gas flame",
+        "plating something very carefully with tweezers",
+        "kneading dough on a floured steel counter"
+      ],
+      "mishaps": [
+        "the pan catches and both of them flinch backwards from the flame",
+        "the plate is knocked as it is carried and lands face down",
+        "one sits directly in the flour"
+      ],
+      "props": "a steel pan, a gas hob, a bowl of dough, a service bell",
+      "note": ""
+    },
+    "garage": {
+      "label": "Mechanic's garage",
+      "wardrobe": "navy overalls with an oil-stained chest patch, and one backwards cap",
+      "setting": "a small garage, a car on a lift, tool chests, a concrete floor with oil marks",
+      "tasks": [
+        "draining oil into a pan under a raised car",
+        "changing a wheel with an impact wrench",
+        "peering into an engine bay together"
+      ],
+      "mishaps": [
+        "the oil pan overflows across the floor and they both step in it",
+        "the wheel rolls away across the garage on its own",
+        "the bonnet drops shut on nothing, and they both stare at it"
+      ],
+      "props": "a car on a lift, an impact wrench, a drip pan, a red tool chest",
+      "note": ""
+    },
+    "delivery": {
+      "label": "Parcel delivery",
+      "wardrobe": "brown courier uniforms with a shoulder bag each",
+      "setting": "a suburban front path, a van with its door open at the kerb, morning light",
+      "tasks": [
+        "carrying a parcel far too large between them",
+        "reading a clipboard at a front door",
+        "loading the back of the van"
+      ],
+      "mishaps": [
+        "the parcel splits and its contents go everywhere on the path",
+        "the door opens and both of them freeze mid-argument",
+        "the van door rolls shut on its own with them outside it"
+      ],
+      "props": "a cardboard parcel, a clipboard, a delivery van with an open rear door",
+      "note": ""
+    },
+    "farm": {
+      "label": "Farmyard",
+      "wardrobe": "green wellington boots and canvas dungarees",
+      "setting": "a muddy farmyard, a red barn, straw bales, low winter sun",
+      "tasks": [
+        "forking straw into a wheelbarrow",
+        "carrying a full bucket between them",
+        "opening a gate that will not open"
+      ],
+      "mishaps": [
+        "the fork goes through the bottom of the barrow",
+        "the bucket empties over both of them",
+        "the gate swings back and takes them both with it"
+      ],
+      "props": "a pitchfork, a metal bucket, straw bales, a five-bar gate",
+      "note": ""
+    }
+  },
+  "trades_note": "Vocabulary, not rules - the same idea as motion_bank and sound_bank. Seeded from the reference videos: costume first, then a real job, then one physical thing going wrong. The comedy is the deadpan competence, so the mishap has to be an accident the cats take seriously.",
+  "casts": {
+    "kitten_and_mother": {
+      "label": "The kitten and the mother cat",
+      "subject": "two ginger cats - a tiny dramatic kitten with enormous amber eyes and a creamy white chin, and a plump stern adult ginger tabby mother cat with a broad white chest",
+      "setting": "a bright modern living room with a heather-grey fabric sofa, a mustard knitted cushion, pale oak floors and soft daylight through a large window",
+      "scale": "the kitten is roughly a quarter the size of the mother cat and fits easily under her chin, at the same relative size in every shot",
+      "members": [
+        {
+          "key": "kitten",
+          "label": "The kitten",
+          "role": "lead",
+          "token": "kitten",
+          "phrase": "the tiny ginger kitten"
+        },
+        {
+          "key": "mother",
+          "label": "The mother cat",
+          "role": "foil",
+          "token": "mother",
+          "phrase": "the plump ginger mother cat"
+        }
+      ],
+      "note": "The series' default. Two cats ride ONE subject string starting with the word 'two' - the same mechanism `trade` uses, which is what makes `check_pair` and build_motion's `second_subject` detector agree for free."
+    },
+    "tommy": {
+      "label": "Tommy (solo, with an unseen owner)",
+      "subject": "a slender adult grey mackerel tabby cat with a dark dorsal stripe, pale cream muzzle, chin and chest, clear yellow-green eyes, a pink-grey nose and long white whiskers",
+      "setting": "a bright modern living room with a heather-grey fabric sofa, a mustard knitted cushion, pale oak floors and soft daylight through a large window",
+      "members": [
+        {
+          "key": "tommy",
+          "label": "Tommy",
+          "role": "lead",
+          "token": "tabby",
+          "phrase": "the grey tabby"
+        },
+        {
+          "key": "owner",
+          "label": "The unseen owner's hand",
+          "role": "foil",
+          "token": "hand",
+          "phrase": "an unseen owner's hand",
+          "offscreen": true
+        }
+      ],
+      "reference_note": "Tommy has a six-angle turnaround sheet on white seamless. Generate scene 1 from it, then let scenes 2..N carry it as the identity lock - a turnaround is the single best reference this mechanism can be given, because every later angle is already in it.",
+      "note": "A solo cast. There is no second cat, so the foil is the unseen owner's hand - which the source brief explicitly sanctions ('an unseen owner's hand confiscating a phone'). `offscreen: true` is what tells check_cast not to demand the hand in the subject string, and what makes check_scale pass trivially instead of failing: one on-screen character has nothing to be in scale WITH."
+    }
+  },
+  "scale_words": [
+    "a quarter the",
+    "a third the",
+    "half the size",
+    "smaller than",
+    "fits under",
+    "towering over",
+    "relative size",
+    "the size of",
+    "dwarfed by",
+    "next to"
+  ],
+  "premises": {
+    "screentime": {
+      "seed": "the kitten will not hand over the tiny phone",
+      "short": "the tiny phone"
+    },
+    "bedtime": {
+      "seed": "bedtime is declared and the kitten pretends to be deaf",
+      "short": "bedtime"
+    },
+    "vegetables": {
+      "seed": "a piece of cat grass is refused on principle",
+      "short": "one piece of cat grass"
+    },
+    "bathtime": {
+      "seed": "the water is treated as lava",
+      "short": "bath time"
+    },
+    "homework": {
+      "seed": "a tiny notebook is slumped over dramatically",
+      "short": "homework"
+    },
+    "midnight-snack": {
+      "seed": "a pantry raid at midnight goes badly",
+      "short": "the midnight pantry raid"
+    },
+    "sharing": {
+      "seed": "a toy will not be shared with anyone",
+      "short": "sharing one toy"
+    },
+    "alarm": {
+      "seed": "a paw lands on the snooze button of a tiny alarm clock",
+      "short": "the snooze button"
+    },
+    "shopping": {
+      "seed": "a meltdown beside a tiny shopping cart",
+      "short": "the shopping trip"
+    },
+    "sick-day": {
+      "seed": "a fake illness to get out of kitten school",
+      "short": "a very fake illness"
+    },
+    "moms-spot": {
+      "seed": "the warm blanket spot gets stolen",
+      "short": "mum's warm spot"
+    },
+    "dessert-first": {
+      "seed": "dessert is demanded before dinner",
+      "short": "dessert before dinner"
+    },
+    "winter-boots": {
+      "seed": "a tiny sweater will not go on",
+      "short": "one tiny sweater"
+    },
+    "laundry": {
+      "seed": "clean laundry is thrown out of the basket",
+      "short": "the laundry basket"
+    },
+    "chores": {
+      "seed": "the word 'chores' sends him behind the cushions",
+      "short": "the word 'chores'"
+    },
+    "carry-me": {
+      "seed": "refusing to walk, demanding to be carried",
+      "short": "being carried everywhere"
+    },
+    "sports-injury": {
+      "seed": "a microscopic bump becomes a full dramatic collapse",
+      "short": "a career-ending bump"
+    },
+    "fake-sleep": {
+      "seed": "fake sleeping the instant someone walks in",
+      "short": "pretending to be asleep"
+    },
+    "cartoons": {
+      "seed": "watching cartoons well past curfew",
+      "short": "cartoons past curfew"
+    },
+    "nail-trim": {
+      "seed": "a nail trim is treated as major surgery",
+      "short": "one nail trim"
+    },
+    "back-talk": {
+      "seed": "answering back in tiny chirps",
+      "short": "answering back"
+    },
+    "fighting-sleep": {
+      "seed": "fighting sleep with the eyelids already going",
+      "short": "fighting sleep"
+    },
+    "fast-food": {
+      "seed": "home cooking rejected in favour of takeaway",
+      "short": "takeaway over home cooking"
+    },
+    "spilled-milk": {
+      "seed": "spilled milk, blamed on a ghost",
+      "short": "the spilled milk"
+    },
+    "copycat": {
+      "seed": "mimicking the walk of whoever just told him off",
+      "short": "copying mum's walk"
+    },
+    "cushion-rivalry": {
+      "seed": "war over the softest cushion",
+      "short": "the softest cushion"
+    },
+    "charger": {
+      "seed": "the phone charger is demanded immediately",
+      "short": "the phone charger"
+    },
+    "box-fort": {
+      "seed": "locking himself inside a cardboard box",
+      "short": "the cardboard box"
+    },
+    "dancing": {
+      "seed": "dancing instead of tidying up",
+      "short": "dancing instead of tidying"
+    },
+    "medicine": {
+      "seed": "foul-tasting medicine, absolutely not",
+      "short": "one drop of medicine"
+    },
+    "corner-pout": {
+      "seed": "pouting in the corner with paws crossed",
+      "short": "the corner pout"
+    },
+    "toy-store": {
+      "seed": "a fit at the toy shop counter",
+      "short": "the toy shop counter"
+    },
+    "dress-up": {
+      "seed": "trying on oversized sunglasses",
+      "short": "mum's sunglasses"
+    },
+    "puppy-eyes": {
+      "seed": "begging for treats with enormous eyes",
+      "short": "the big eyes"
+    },
+    "fake-crying": {
+      "seed": "fake crying, stopping the moment nobody looks",
+      "short": "the fake crying"
+    },
+    "sneaking-out": {
+      "seed": "out of bed three seconds after tuck-in",
+      "short": "sneaking out of bed"
+    },
+    "cut-it-smaller": {
+      "seed": "the food must be cut into smaller pieces",
+      "short": "smaller pieces"
+    },
+    "livestream": {
+      "seed": "staring straight down the camera mid-livestream",
+      "short": "the livestream"
+    },
+    "selfies": {
+      "seed": "taking pouty selfies on a tiny phone",
+      "short": "the pouty selfies"
+    },
+    "nap-interrupt": {
+      "seed": "interrupting a nap with loud complaining",
+      "short": "interrupting the nap"
+    },
+    "mirror-fight": {
+      "seed": "picking a fight with his own reflection",
+      "short": "the mirror"
+    },
+    "dramatic-sigh": {
+      "seed": "an enormous sigh at a very basic rule",
+      "short": "one enormous sigh"
+    },
+    "couch-slump": {
+      "seed": "slumped on the sofa like a teenager with snacks",
+      "short": "the sofa slump"
+    },
+    "slow-motion": {
+      "seed": "running away in slow motion when called",
+      "short": "running away in slow motion"
+    },
+    "car-ipad": {
+      "seed": "demanding a screen for the car journey",
+      "short": "a screen in the car"
+    },
+    "selective-hearing": {
+      "seed": "his name is called; he hears nothing",
+      "short": "selective hearing"
+    },
+    "pillow-treats": {
+      "seed": "treats smuggled into bed under the pillow",
+      "short": "treats under the pillow"
+    },
+    "shoe-throwing": {
+      "seed": "shoes distributed down the hallway",
+      "short": "every shoe in the hallway"
+    },
+    "tough-guy": {
+      "seed": "acting tough right up until he is seen",
+      "short": "acting tough"
+    },
+    "surrender": {
+      "seed": "falling asleep mid-lecture, the ultimate surrender",
+      "short": "the bedtime surrender"
+    },
+    "tail-chase": {"seed": "the tail is chased, caught, and immediately resented", "short": "its own tail"}
+  },
+  "premises_note": "Vocabulary, not scripts - the same role `trades_note` describes. `seed` is one line that fills the Idea box and reads as a sentence; `short` is the same episode as a two-to-four word noun phrase, which is what tools/build_social.py's title patterns take. The split exists because a sentence dropped into a title pattern truncates into a fragment - 'Last warning, little one: a piece of cat grass is refused on' - and a cut at a word boundary cannot find a sense boundary. The scene words are still written and still gated; fifty hand-written five-stage scripts would be 600 lines of unaudited content pretending to be a bank.",
+  "ui_note": "Which rows a format shows, and what it calls them. This lived in cats.py as an is_trade() boolean, which worked for exactly two formats and silently had no answer for a third: every branch would have had to be re-read as 'trade or sitcom?' one at a time. A format declares its own form now."
+}
